@@ -1,0 +1,6 @@
+.F..E.
+.FFEE.
+.D..C.
+.DDCC.
+.B..A.
+.BBAA.

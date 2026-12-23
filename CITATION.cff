@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite them as below."
+title: "Jammed packings by trominoes: a packing below Goddard's 3/5, a better lower bound, and new terms of OEIS A226918 and A238381"
+authors:
+  - family-names: Lo
+    given-names: Serigne Saliou
+    orcid: "https://orcid.org/0009-0002-6889-5042"
+    email: saliou@zaleo.dev
+license: Apache-2.0
+repository-code: "https://github.com/saliou33/jammed-trominoes"
+date-released: 2026-12-23
+version: 1.0.0

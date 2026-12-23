@@ -1,0 +1,9 @@
+src/ijam
+src/bin/
+work/
+*.o
+.venv/
+*.so
+__pycache__/
+*.olean
+density/*.npy

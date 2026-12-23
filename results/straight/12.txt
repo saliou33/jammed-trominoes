@@ -1,0 +1,12 @@
+..bbb..aaa..
+..ZZZ..YYY..
+XXX..WWW.VVV
+..UUU..TTT..
+..SSS..RRR..
+QQQ..PPP.OOO
+..NNN..MMM..
+..LLL..KKK..
+JJJ.III..HHH
+..GGG..FFF..
+..EEE..DDD..
+CCC..BBB.AAA
