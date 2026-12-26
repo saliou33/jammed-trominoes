@@ -95,6 +95,11 @@ comes out as 3/5 (floating point); at w = 9 it drops below, and w = 10 gives 135
 - [USAMO 2002](https://artofproblemsolving.com/wiki/index.php/2002_USAMO_Problems/Problem_6), problem 6. arXiv (titles with "clumsy", abstracts with "tromino") and GitHub code
   search for both A-numbers: nothing with further terms.
 
+## How this was made
+
+Serigne Saliou Lo directed the work and is responsible for the results. The searches, programs, proofs and text were made
+with AI assistance (Claude, Anthropic). Each claim was checked as in the table above. This release has not been peer-reviewed.
+
 ## Licence and citation
 
 Apache 2.0. To cite: Serigne Saliou Lo, *Jammed packings by trominoes*, Zenodo, 2026,
