@@ -10,3 +10,11 @@ license: Apache-2.0
 repository-code: "https://github.com/saliou33/jammed-trominoes"
 date-released: 2026-12-26
 version: 1.0.0
+doi: 10.5281/zenodo.25665928
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25665928
+    description: Concept DOI, all versions
+  - type: doi
+    value: 10.5281/zenodo.25665929
+    description: Zenodo archive of v1.0.0

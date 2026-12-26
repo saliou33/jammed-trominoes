@@ -1,5 +1,7 @@
 # jam: how few trominoes block a board?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25665928.svg)](https://doi.org/10.5281/zenodo.25665928)
+
 Put 1 × 3 pieces (straight trominoes) or L-shaped ones on a board, without overlap, until no further piece fits.
 How few pieces can that take? For straight pieces this is problem 6 of the **USA Mathematical Olympiad 2002**
 (tearing blocks of three stamps out of a sheet): it asks to show that the answer b(n) for an n × n board lies between
@@ -95,4 +97,5 @@ comes out as 3/5 (floating point); at w = 9 it drops below, and w = 10 gives 135
 
 ## Licence and citation
 
-Apache 2.0. Serigne Saliou Lo, 2026; see `CITATION.cff`.
+Apache 2.0. To cite: Serigne Saliou Lo, *Jammed packings by trominoes*, Zenodo, 2026,
+DOI [10.5281/zenodo.25665928](https://doi.org/10.5281/zenodo.25665928) (all versions). See also `CITATION.cff`.
