@@ -9,8 +9,8 @@ authors:
 license: Apache-2.0
 keywords: [polyomino packing, clumsy packing, tromino, Lean 4, OEIS A226918, OEIS A238381]
 repository-code: "https://github.com/saliou33/jammed-trominoes"
-date-released: 2026-12-26
-version: 1.0.0
+date-released: 2026-12-27
+version: 1.1.0
 doi: 10.5281/zenodo.25665928
 identifiers:
   - type: doi

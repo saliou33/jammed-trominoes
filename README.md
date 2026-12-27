@@ -9,7 +9,7 @@ n²/7 and n²/5, up to a linear term. The exact values were known only up to n =
 
 ![A repeating packing below 3/5](figures/plane.png)
 
-## Results (December 2026)
+## Results (version 1.1, December 2026)
 
 1. **Goddard's conjecture of 1995 is false for 1 × 3 pieces.** W. Goddard conjectured that on the endless board
    a jammed packing by 1 × 3 pieces always covers at least 3/5 of the cells. The packing above is jammed, repeats, and
@@ -22,7 +22,7 @@ n²/7 and n²/5, up to a linear term. The exact values were known only up to n =
 
 | n | 13 | 14 | 15 | 16 | 17 | 18 | 19 |
 |---|---|---|---|---|---|---|---|
-| straight, A226918 | **33** | **39** | **44** | **51** | **56** | 63 or 64 | |
+| straight, A226918 | **33** | **39** | **44** | **51** | **56** | **64** | |
 | L, A238381 | 30 | 35 | 40 | **46** | **51** | **58** | **64** |
 
    Every bold value has a layout that jams the board and two separate proofs that one piece fewer is impossible.
@@ -67,8 +67,9 @@ comes out as 3/5 (floating point); at w = 9 it drops below, and w = 10 gives 135
     src/bin/ijam prove 13 13 32 24 work/x      # "NONE": 32 pieces cannot jam 13 x 13  (run through ./run.sh to cap memory)
     verify/target/release/verify I 13 13 32 7 half
     # hardest check, under 2 GB: T=8 MIRROR=1 SLICE=12000000 verify/target/release/verify I 16 16 50 8 half
-    # unfinished: does 63 suffice on 18 x 18? resumes from work/i18_63 (hours; AT, T and LOG2CAP as here):
-    #   AT=9 T=8 ./run.sh src/bin/ijam prove 18 18 63 24 work/i18_63 > i18_63.log
+    # 63 pieces cannot jam 18 x 18: about 3 hours for the first, 5.5 hours for the second. Our logs are in logs/
+    #   AT=9 T=8 ./run.sh src/bin/ijam prove 18 18 63 24 work/i18_63     # can be stopped and resumed
+    #   T=14 MIRROR=1 SLICE=5000000 verify/target/release/verify I 18 18 63 9 half
     python3 check.py results/straight/*.txt results/L/*.txt
     python3 density/check_pattern.py 9 "$(cat counterexample/w9_L177.txt)"
     python3 density/check_cert.py density/cert_7_2.json.gz  # share >= 16053/28000 = 0.5733
