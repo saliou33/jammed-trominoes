@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+abstract: "A jammed packing of the plane by 1 x 3 pieces that covers 24/41 of it, below the 3/5 conjectured in 1995, a proved lower bound of 4623/8000, and ten new exact values for square boards."
 message: "If you use these results, please cite them as below."
 title: "Jammed packings by trominoes: a packing below Goddard's 3/5, a better lower bound, and new terms of OEIS A226918 and A238381"
 authors:
@@ -9,8 +10,8 @@ authors:
 license: Apache-2.0
 keywords: [polyomino packing, clumsy packing, tromino, Lean 4, OEIS A226918, OEIS A238381]
 repository-code: "https://github.com/saliou33/jammed-trominoes"
-date-released: 2026-12-27
-version: 1.1.0
+date-released: 2027-01-01
+version: 1.2.0
 doi: 10.5281/zenodo.25665928
 identifiers:
   - type: doi

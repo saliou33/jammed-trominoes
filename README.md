@@ -78,7 +78,7 @@ problem on a graph of states. Trying every sideways shift, and not only one row,
     python3 density/check_cert.py density/cert_9_2.json.gz  # share >= 4623/8000 = 0.5779, 6 minutes
     lean/build.sh                              # Lean 4.38.0-rc1, no Mathlib, about 2 minutes
 
-## Prior work, checked live on 22 December 2026
+## Prior work, checked live on 22 December 2026, the plane again on 1 January 2027
 
 - OEIS [A226918](https://oeis.org/A226918) (straight): 12 terms, a(12) by Rob Pratt 2019, revision 20 of 22 Aug 2026
   (link repair only). OEIS [A238381](https://oeis.org/A238381) (L): 15 terms, a(13) to a(15) by Rob Pratt 2019,
@@ -95,6 +95,8 @@ problem on a graph of states. Trying every sideways shift, and not only one row,
   ([preprint](https://iag.math.kit.edu/downloads/discrete-math/MA-papers/a-walzer-ueckerdt-clumsy-domino.pdf)) only points
   to Goddard for special pieces. **We know of no earlier counterexample. If you do, please open an issue and we will
   correct this page.**
+- E. Pavlov, [jamming L and T pieces](https://doi.org/10.5281/zenodo.25731223) (December 2026): L and T pieces on square boards, no result on straight
+  pieces or on the plane.
 - Erich Friedman, [Math Magic June 2000](https://erich-friedman.github.io/mathmagic/0600.html): L-pieces in rectangles.
 - [USAMO 2002](https://artofproblemsolving.com/wiki/index.php/2002_USAMO_Problems/Problem_6), problem 6. arXiv (titles with "clumsy", abstracts with "tromino") and GitHub code
   search for both A-numbers: nothing with further terms.

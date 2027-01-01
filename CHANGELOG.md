@@ -1,6 +1,6 @@
 # Changes
 
-## 1.2.0 (not released yet)
+## 1.2.0 (1 January 2027)
 
 - A sparser jammed packing of the plane by straight pieces: 24/41 = 0.58537 of the cells (1.0.0 had 35/59 = 0.59322). Proved in Lean 4 (`lean/Counter2.lean`).
 - No packing that repeats under one short shift (W columns right, P rows up, without common factor) covers less: W = 2 to 10, and W = 11 with P = 1 to 6.
