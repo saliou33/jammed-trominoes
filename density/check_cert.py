@@ -4,13 +4,19 @@ check_cert.py cert_K_G.json.gz
 
 What is checked: for every way w to fill one row of a K-column strip after situation s (leading to situation t),
     cost(w) + pi[t] - pi[s] >= B,
-where cost(w) = M * (covered share of the row) + terms that cancel on average over all shifts of the strip
-and over the packing and its quarter turn. Summing over the rows of all strips of a big region then gives
-    covered share of any jammed packing of the plane >= B / M."""
+where cost(w) = M * (covered share of the row) + terms that cancel, up to the border, when summed over all
+places of the strip and over the packing and its quarter turn (letters read afresh in the turned copy). Summing over the rows of all strips of a big region then gives
+    covered share of any jammed packing of the plane >= B / M.
+Only whole numbers and a positive scale S are accepted: with NaN entries or S < 0 the comparisons would mean nothing."""
 import gzip, json, sys
 from fractions import Fraction
+def need(ok, why):
+    if not ok: sys.exit('REFUSED: ' + why)    # not assert: python -O would switch it off
 z = json.load(gzip.open(sys.argv[1], 'rt')); K, G, S, a, b, phi, pi = (z[k] for k in ('K', 'G', 'S', 'a', 'b', 'phi', 'pi'))
-B, M = z['bound']; assert M == K * (K - 1) * S and len(pi) == 5 ** K and len(phi) == K - G and all(len(p) == 8 ** G for p in phi)
+B, M = z['bound']
+need(all(type(v) is int for v in (K, G, S, a, b, B, M, *pi, *(v for p in phi for v in p))), 'every number must be a whole number')
+need(S > 0 and K > G >= 1 and M == K * (K - 1) * S, 'wrong sizes or scale')
+need(len(pi) == 5 ** K and len(phi) == K - G and all(len(p) == 8 ** G for p in phi), 'wrong table lengths')
 # cell names: e (empty, cell above covered) f (empty, cell above empty) T U W (top, middle, bottom of a vertical piece) x y z (horizontal piece)
 NAME = 'efTUWxyz'
 def rows(sit):
@@ -46,5 +52,5 @@ for s in range(5 ** K):
     for w in rows(sit):
         t = sum(AFTER[ch] * 5 ** i for i, ch in enumerate(w)); v = cost(w) + pi[t] - pi[s]; cnt += 1
         if low is None or v < low: low = v
-print(f'{cnt} transitions, smallest value {low}'); assert low >= B
+print(f'{cnt} transitions, smallest value {low}'); need(low >= B, 'the bound is not reached')
 print(f'OK: covered share >= {Fraction(low, M)} = {low / M:.6f}  (pieces per cell >= {low / M / 3:.6f})')

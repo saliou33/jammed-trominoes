@@ -9,15 +9,16 @@ n²/7 and n²/5, up to a linear term. The exact values were known only up to n =
 
 ![A repeating packing below 3/5](figures/plane.png)
 
-## Results (version 1.1, December 2026)
+## Results (version 1.2, January 2027)
 
 1. **Goddard's conjecture of 1995 is false for 1 × 3 pieces.** W. Goddard conjectured that on the endless board
    a jammed packing by 1 × 3 pieces always covers at least 3/5 of the cells. The packing above is jammed, repeats, and
-   covers 35/59 = 0.5932. Checked by two short programs and proved in Lean 4 (`lean/Counter.lean`).
-2. **A better lower bound.** Every jammed packing covers at least 0.5733 of the plane (Goddard could prove
+   covers **24/41 = 0.5854** (version 1.0 had 35/59 = 0.5932). Checked by two short programs and proved in Lean 4
+   (`lean/Counter2.lean`). No packing that repeats under a short shift does better (`density/README.md` says which shifts).
+2. **A better lower bound.** Every jammed packing covers at least 4623/8000 = 0.5779 of the plane (Goddard could prove
    6/11 = 0.5454). A certificate with whole numbers is checked by a 50-line Python script. A weaker version is fully proved
    in Lean 4 for every finite board: b(n) >= (167 n² - 11000 n)/900, that is 0.1856 n² (`lean/Main.lean`).
-   So the true smallest share is between 0.5733 and 0.5932; both ends of the olympiad's bounds can be improved.
+   So the true smallest share is between 0.5779 and 0.5854; both ends of the olympiad's bounds can be improved.
 3. **New exact values** (bold; the others were in the OEIS):
 
 | n | 13 | 14 | 15 | 16 | 17 | 18 | 19 |
@@ -37,8 +38,9 @@ n²/7 and n²/5, up to a linear term. The exact values were known only up to n =
 | layouts exist (upper bounds) | `src/ijam`, `src/vjam` (beam search) | `check.py` reads the picture in `results/` and tests every slot |
 | no smaller layout (new terms) | C++ cell-by-cell search (`src/engine.h`) | Rust row-by-row search written separately (`verify/`) |
 | published terms | `test.sh` recomputes a(3) to a(12) and a(3) to a(15) with both the value and "one less is impossible" | same with `verify`, without any pruning for n <= 9 |
-| 35/59 < 3/5 | `density/check_pattern.py` | Lean 4, `lean/Counter.lean` |
-| share >= 0.5733 | exact minimum in `density/certify*.py` | `density/check_cert.py`, whole numbers, no shared code |
+| 24/41 < 3/5 | `density/check_pattern.py`, `density/check_shift.py` | Lean 4, `lean/Counter2.lean` |
+| no short shift below 24/41 | `src/reach.cpp`, floating point | `src/exact.cpp`, whole numbers, same move rules |
+| share >= 0.5779 | exact minimum in `density/certify*.py` | `density/check_cert.py`, whole numbers, no shared code |
 | b(n) >= (167 n² - 11000 n)/900 | Lean 4, `lean/Main.lean` | axioms used: propext, Classical.choice, Quot.sound; no `sorry`, no `native_decide` |
 
 The two exact searches use the same kind of lower bound (strips, below), written twice in different ways. They are
@@ -56,9 +58,8 @@ keep the cheaper one. Three ideas make n = 18 possible:
   That gives a much tighter test in the top half.
 - *Mirror.* A row state and its mirror image are the same state.
 
-**The plane.** See `density/README.md`. Search over packings that repeat under a shift by (w, -1) is a shortest-mean-cycle
-problem on 5^w states. For w = 5 to 8 the best share
-comes out as 3/5 (floating point); at w = 9 it drops below, and w = 10 gives 135/227 = 0.5947. 35/59 is not claimed to be the best possible.
+**The plane.** See `density/README.md`. The sparsest packing that repeats under one shift is a shortest-mean-cycle
+problem on a graph of states. Trying every sideways shift, and not only one row, led from 35/59 to 24/41. 24/41 is not claimed to be the best possible.
 
 ## Run it again
 
@@ -71,8 +72,10 @@ comes out as 3/5 (floating point); at w = 9 it drops below, and w = 10 gives 135
     #   AT=9 T=8 ./run.sh src/bin/ijam prove 18 18 63 24 work/i18_63     # can be stopped and resumed
     #   T=14 MIRROR=1 SLICE=5000000 verify/target/release/verify I 18 18 63 9 half
     python3 check.py results/straight/*.txt results/L/*.txt
-    python3 density/check_pattern.py 9 "$(cat counterexample/w9_L177.txt)"
-    python3 density/check_cert.py density/cert_7_2.json.gz  # share >= 16053/28000 = 0.5733
+    python3 density/check_pattern.py 57 "$(cat counterexample/w57_L82.txt)"    # 24/41
+    python3 density/check_shift.py 7 3 "$(cat counterexample/w7_p3_L82.txt)"   # the same packing, other numbering
+    python3 density/check_cert.py density/cert_8_2.json.gz  # share >= 369/640 = 0.5766, 1 minute
+    python3 density/check_cert.py density/cert_9_2.json.gz  # share >= 4623/8000 = 0.5779, 6 minutes
     lean/build.sh                              # Lean 4.38.0-rc1, no Mathlib, about 2 minutes
 
 ## Prior work, checked live on 22 December 2026

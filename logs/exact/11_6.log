@@ -1,0 +1,2 @@
+w 11 p 6: 76226739 states, 71 s
+EXACT w 11 p 6 seeds all: states 76226739, sweeps 151, violated edges 0, min potential -816 -> every packing >= 24/41 exactly, 114 s
